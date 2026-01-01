@@ -1,0 +1,24 @@
+# ========================================
+# Configuration du Pricing Service
+# Auteur: Radim Yassine
+# Version: 1.0.0
+# ========================================
+
+# Configuration du serveur
+server:
+  port: 8082
+
+# Configuration Spring Boot Actuator pour le monitoring
+management:
+  endpoints:
+    web:
+      exposure:
+        # Exposition des endpoints health et info
+        include: "health,info"
+  endpoint:
+    health:
+      # Affichage détaillé du statut de santé
+      show-details: "always"
+      probes:
+        # Activation des probes Kubernetes (liveness/readiness)
+        enabled: true

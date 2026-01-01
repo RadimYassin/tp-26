@@ -1,0 +1,60 @@
+# ========================================
+# Configuration du Book Service
+# Auteur: Radim Yassine
+# Version: 1.0.0
+# ========================================
+
+# Configuration du serveur
+server:
+  port: 8081
+
+# URL de base du Pricing Service pour l'intégration inter-microservices
+pricing:
+  base-url: http://localhost:8082
+
+# Configuration Spring Boot
+spring:
+  jpa:
+    hibernate:
+      # Mise à jour automatique du schéma de base de données
+      ddl-auto: update
+
+# Configuration Spring Boot Actuator pour le monitoring
+management:
+  endpoints:
+    web:
+      exposure:
+        # Exposition des endpoints health et info
+        include: "health,info"
+  endpoint:
+    health:
+      # Affichage détaillé du statut de santé
+      show-details: "always"
+      probes:
+        # Activation des probes Kubernetes (liveness/readiness)
+        enabled: true
+
+# Configuration Resilience4j pour la résilience
+resilience4j:
+  retry:
+    instances:
+      pricing:
+        # Nombre maximum de tentatives en cas d'échec
+        maxAttempts: 3
+        # Délai d'attente entre les tentatives
+        waitDuration: 300ms
+  circuitbreaker:
+    instances:
+      pricing:
+        # Type de fenêtre glissante basée sur le nombre d'appels
+        slidingWindowType: COUNT_BASED
+        # Taille de la fenêtre glissante
+        slidingWindowSize: 10
+        # Nombre minimum d'appels avant calcul du taux d'échec
+        minimumNumberOfCalls: 5
+        # Seuil de taux d'échec pour ouvrir le circuit (50%)
+        failureRateThreshold: 50
+        # Durée d'attente en état ouvert avant passage en semi-ouvert
+        waitDurationInOpenState: 10s
+        # Nombre d'appels autorisés en état semi-ouvert
+        permittedNumberOfCallsInHalfOpenState: 2
