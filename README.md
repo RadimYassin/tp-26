@@ -345,5 +345,3 @@ mvn clean test jacoco:report
 
 **Version** : 1.0.0  
 **Dernière mise à jour** : 2026-01-01
-#   t p - 2 6  
- 
